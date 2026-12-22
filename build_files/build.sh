@@ -19,6 +19,7 @@ dnf5 install -y tmux
 
 # Install Surface kernel and iptsd
 dnf5 install -y kernel-surface iptsd
+ls -la usr/lib/systemd/system/iptsd* || true
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
@@ -29,4 +30,3 @@ dnf5 install -y kernel-surface iptsd
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
-systemctl enable iptsd
