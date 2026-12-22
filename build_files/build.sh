@@ -7,6 +7,8 @@ cp -avf "/ctx/system_files"/. /
 
 ### Install packages
 
+# Add linux-surface repository
+dnf5 config-manager addrepo --from-repofile=https://pkg.surfacelinux.com/fedora/linux-surface.repo || true
 # Packages can be installed from any enabled yum repo on the image.
 # RPMfusion repos are available by default in ublue main images
 # List of rpmfusion packages can be found here:
@@ -15,6 +17,8 @@ cp -avf "/ctx/system_files"/. /
 # this installs a package from fedora repos
 dnf5 install -y tmux
 
+# Install Surface kernel and iptsd
+dnf5 install -y kernel-surface iptsd
 # Use a COPR Example:
 #
 # dnf5 -y copr enable ublue-os/staging
@@ -25,3 +29,4 @@ dnf5 install -y tmux
 #### Example for enabling a System Unit File
 
 systemctl enable podman.socket
+systemctl enable iptsd
